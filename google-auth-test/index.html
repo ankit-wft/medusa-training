@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medusa Google Auth Tester</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body data-page="start">
+  <main class="shell">
+    <section class="card">
+      <h1>Google Auth Tester</h1>
+      <p class="muted">
+        Quick test page for Medusa Google login. It starts the OAuth flow and shows the returned token.
+      </p>
+
+      <div class="grid">
+        <label>
+          Medusa Base URL
+          <input id="medusaBaseUrl" type="text" placeholder="http://localhost:9000" />
+        </label>
+
+        <label>
+          Actor Type
+          <input id="actorType" type="text" placeholder="customer" />
+        </label>
+
+        <label>
+          Provider ID
+          <input id="providerId" type="text" placeholder="google" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="startGoogleLogin" type="button">Login With Google</button>
+        <button id="checkMe" type="button" class="secondary">Check /store/customers/me</button>
+        <button id="clearToken" type="button" class="ghost">Clear Saved Token</button>
+      </div>
+
+      <details>
+        <summary>Current token</summary>
+        <pre id="tokenView">No token saved yet.</pre>
+      </details>
+
+      <div id="status" class="status" aria-live="polite"></div>
+      <pre id="output" class="output"></pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

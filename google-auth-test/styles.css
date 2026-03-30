@@ -1,0 +1,154 @@
+:root {
+  --bg-top: #f8f6ef;
+  --bg-bottom: #d7eaf2;
+  --card: #ffffff;
+  --ink: #1f2937;
+  --muted: #5f6b7a;
+  --accent: #0f766e;
+  --accent-2: #115e59;
+  --border: #dbe3ea;
+  --danger: #b91c1c;
+  --ok: #166534;
+  --mono: "Cascadia Mono", Consolas, Menlo, Monaco, monospace;
+  --sans: "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(900px 450px at 15% -10%, rgba(15, 118, 110, 0.2), transparent 60%),
+    radial-gradient(800px 420px at 90% 110%, rgba(2, 132, 199, 0.18), transparent 60%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+.shell {
+  width: min(860px, 94vw);
+  margin: 5vh auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 20px 48px rgba(17, 24, 39, 0.08);
+  padding: clamp(1rem, 2.6vw, 2rem);
+}
+
+h1 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  line-height: 1.2;
+}
+
+.muted {
+  margin-top: 0;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 1.2rem 0;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.95rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.65rem 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0;
+}
+
+button,
+.link-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  background: var(--accent);
+  text-decoration: none;
+}
+
+button:hover,
+.link-button:hover {
+  background: var(--accent-2);
+}
+
+.secondary {
+  background: #0369a1;
+}
+
+.secondary:hover {
+  background: #075985;
+}
+
+.ghost {
+  background: #64748b;
+}
+
+.ghost:hover {
+  background: #475569;
+}
+
+details {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  margin: 0.9rem 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.status {
+  min-height: 1.5rem;
+  margin-top: 0.6rem;
+  font-weight: 600;
+}
+
+.status.ok {
+  color: var(--ok);
+}
+
+.status.error {
+  color: var(--danger);
+}
+
+.output,
+#tokenView {
+  margin: 0.8rem 0 0;
+  font-family: var(--mono);
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 42vh;
+  overflow: auto;
+}
